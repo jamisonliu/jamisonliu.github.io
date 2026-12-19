@@ -214,5 +214,62 @@
       </footer>
     </main>
   </div>
+  <script>
+  const navLinks = [...document.querySelectorAll('.toc a')];
+
+  const sections = navLinks
+    .map(link => document.querySelector(link.hash))
+    .filter(Boolean);
+
+  function updateNavigation() {
+    const position = window.innerHeight * 0.3;
+    let current = sections[0];
+
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= position) {
+        current = section;
+      }
+    }
+
+    if (
+      window.scrollY > 0 &&
+      window.scrollY + window.innerHeight >=
+      document.documentElement.scrollHeight - 5
+    ) {
+      current = sections[sections.length - 1];
+    }
+
+    navLinks.forEach(link => {
+      if (link.hash === '#' + current.id) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  let scheduled = false;
+
+  function scheduleUpdate() {
+    if (scheduled) return;
+
+    scheduled = true;
+
+    requestAnimationFrame(() => {
+      updateNavigation();
+      scheduled = false;
+    });
+  }
+
+  window.addEventListener('scroll', scheduleUpdate, {
+    passive: true
+  });
+
+  window.addEventListener('resize', scheduleUpdate);
+  window.addEventListener('load', scheduleUpdate);
+  window.addEventListener('hashchange', scheduleUpdate);
+
+  updateNavigation();
+</script>
 </body>
 </html>
