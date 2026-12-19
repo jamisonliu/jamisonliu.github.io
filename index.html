@@ -1,113 +1,292 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jamison Liu | Engineering Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jamison Liu · Electrical and Computer Engineering, Rice University</title>
+  <meta name="description" content="Jamison Liu is an Electrical and Computer Engineering student at Rice University interested in computer architecture, embedded systems, and robotics.">
+
+  <!-- Link previews (LinkedIn, Slack, iMessage) -->
+  <meta property="og:title" content="Jamison Liu">
+  <meta property="og:description" content="Electrical and Computer Engineering student at Rice University. Projects, research preparation, and experience.">
+  <meta property="og:url" content="https://jamisonliu.github.io/">
+  <meta property="og:type" content="website">
+
+  <!-- Inter for text and structure, Newsreader for a few editorial headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <nav>
-        <a href="#home">Jamison Liu</a>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
+  <header class="site-header wrap">
+    <a class="site-name" href="#main">Jamison Liu</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </nav>
+  </header>
 
-    <header id="home">
-        <h1>Jamison Liu</h1>
-        <h2>Electrical and Computer Engineering</h2>
-        <p>Rice University | Houston, Texas</p>
+  <main id="main">
 
-        <a href="#projects">View Projects</a>
-        <a href="https://github.com/jamisonliu">GitHub</a>
-    </header>
+    <!-- ================= INTRO ================= -->
+    <section class="intro wrap grid" aria-labelledby="name">
+      <div class="intro-main">
+        <h1 id="name">Jamison Liu</h1>
+        <p class="intro-statement">
+          Electrical and Computer Engineering student at Rice University, interested in
+          computer architecture, embedded systems and robotics, and in the place where
+          software meets hardware.
+        </p>
+        <p class="intro-sub">
+          This year I'm learning embedded C on a rocketry avionics team, getting to know ROS 2
+          on a rover team, and preparing for research on memory systems. Before Rice, I built
+          a 3D falling block puzzle game in Unity.
+        </p>
+      </div>
 
-    <main>
+      <dl class="intro-meta">
+        <div>
+          <dt>Studying</dt>
+          <dd>B.S. Electrical and Computer Engineering, Rice University, Houston</dd>
+        </div>
+        <div>
+          <dt>From</dt>
+          <dd>Greater Vancouver, Canada</dd>
+        </div>
+        <div>
+          <dt>Looking for</dt>
+          <dd>Summer 2027 internships in embedded systems, robotics, computer engineering or software</dd>
+        </div>
+        <div>
+          <dt>Contact</dt>
+          <dd>
+            <a href="mailto:jamison.liu@rice.edu">jamison.liu@rice.edu</a><br>
+            <a href="https://github.com/jamisonliu">GitHub</a>, <a href="https://www.linkedin.com/in/jamisonliu">LinkedIn</a>
+          </dd>
+        </div>
+      </dl>
+    </section>
 
-        <section id="about">
-            <h2>About Me</h2>
+    <!-- ================= WORK ================= -->
+    <section class="section wrap" id="work" aria-labelledby="work-label">
+      <h2 class="section-label" id="work-label">Selected work</h2>
 
-            <p>
-                I'm an Electrical and Computer Engineering student
-                at Rice University interested in computer architecture,
-                embedded systems, robotics, and software development.
-            </p>
-        </section>
+      <!-- Featured project: image left, text right. Copy this <article> for a new featured project. -->
+      <article class="feature grid">
+        <figure class="feature-media">
+          <a href="https://github.com/jamisonliu/3D-Puzzle-Engine/blob/main/gameplay.png">
+            <img src="https://raw.githubusercontent.com/jamisonliu/3D-Puzzle-Engine/main/gameplay.png"
+                 alt="Gameplay screenshot of 3D Puzzle Engine"
+                 decoding="async">
+          </a>
+          <figcaption>Gameplay screenshot. Select to view full size.</figcaption>
+        </figure>
 
-        <section id="projects">
-            <h2>Projects</h2>
+        <div class="feature-text">
+          <p class="kicker">2025 to 2026 · Personal project</p>
+          <h3 class="serif-title">3D Puzzle Engine</h3>
+          <p>
+            A falling block puzzle game played in a 6 × 12 × 6 grid, built in Unity with C#.
+            Pieces move and rotate relative to the camera, so the controls stay consistent
+            as the view changes.
+          </p>
+          <p>
+            I structured it as separate systems for movement, rotation, collision, grid state,
+            spawning, scoring and UI. It has a seven bag randomizer, wall kicks, lock delay,
+            a ghost piece, hold, a five piece preview queue and selectable block sets.
+            Most of my debugging went into rotation and collision at the boundaries,
+            keeping the grid state consistent.
+          </p>
 
-            <article>
-                <h3>3D Puzzle Engine</h3>
-                <p>C# | Unity</p>
-                <p>
-                    A 3D falling block puzzle game featuring modular
-                    grid management, collision detection, and
-                    configurable gameplay mechanics.
-                </p>
+          <dl class="facts">
+            <div><dt>Built with</dt><dd class="tech">C#, Unity 2022.3</dd></div>
+            <div><dt>Status</dt><dd>Runs in the Unity editor. No standalone build yet.</dd></div>
+          </dl>
 
-                <a href="https://github.com/jamisonliu/3D-Puzzle-Engine">
-                    View Project
-                </a>
-            </article>
+          <p class="more"><a href="https://github.com/jamisonliu/3D-Puzzle-Engine">Source code and README on GitHub</a></p>
+        </div>
+      </article>
 
-            <article>
-                <h3>Autonomous Four Wheel Rover</h3>
-                <p>Python | Raspberry Pi</p>
-                <p>
-                    A rover project incorporating motor control,
-                    obstacle detection, autonomous navigation,
-                    and camera based object detection.
-                </p>
-            </article>
-        </section>
+      <!-- Smaller projects as rows. Copy one <li class="row"> to add another. -->
+      <h3 class="sub-label">Other projects</h3>
+      <ul class="rows">
+        <li class="row">
+          <p class="row-date">2025 to 2026</p>
+          <div class="row-title">
+            <h4>Autonomous Four Wheel Rover</h4>
+            <p class="muted">Collaborative project</p>
+          </div>
+          <div class="row-body">
+            <p>A Raspberry Pi robotics project involving Python control software, motor control, obstacle detection, and autonomous navigation.</p>
+            <p class="tech">Python, Raspberry Pi</p>
+          </div>
+        </li>
+      </ul>
+    </section>
 
-        <section id="experience">
-            <h2>Experience</h2>
+    <!-- ================= RESEARCH ================= -->
+    <section class="section wrap" id="research" aria-labelledby="research-label">
+      <h2 class="section-label" id="research-label">Research</h2>
 
-            <article>
-                <h3>Computer Architecture Research Preparation</h3>
-                <p>Rice University</p>
-                <p>
-                    Exploring memory systems, parallel computing,
-                    processing in memory, and specialized architectures.
-                </p>
-            </article>
+      <div class="research grid">
+        <div class="research-main">
+          <p class="kicker">Since December 2026 · Rice University</p>
+          <h3 class="serif-title">Computer Architecture Research Preparation</h3>
+          <p class="research-lead">
+            I'm building a foundation in computer architecture through technical reading and
+            regular conversations with a research mentor. A recurring theme is the cost of moving
+            data between memory and processors, and when it makes sense to compute closer to
+            memory instead.
+          </p>
 
-            <article>
-                <h3>Rice Robotics</h3>
-                <p>Electrical and Software Team Member</p>
-            </article>
+          <h4 class="sub-label">Questions I'm working through</h4>
+          <ul class="questions">
+            <li>Why have simpler instruction sets become so common?</li>
+            <li>Is processing in memory driven more by energy savings or by performance?</li>
+            <li>What limits how far data processing units can scale?</li>
+            <li>Which workloads actually benefit from specialized or memory centric architectures?</li>
+          </ul>
+        </div>
 
-            <article>
-                <h3>Rice Eclipse Rocketry</h3>
-                <p>Avionics Team Member</p>
-            </article>
+        <aside class="research-aside" aria-labelledby="topics-label">
+          <h4 class="sub-label" id="topics-label">Reading and discussion topics</h4>
+          <ul class="topics">
+            <li>RISC and CISC instruction set architectures</li>
+            <li>CPU and memory hierarchy</li>
+            <li>Caches and main memory</li>
+            <li>Processing in memory</li>
+            <li>Data processing units</li>
+            <li>Data movement, communication overhead and energy</li>
+            <li>Parallel computing and Amdahl's law</li>
+            <li>Specialized architectures such as TPUs</li>
+          </ul>
+        </aside>
+      </div>
 
-            <article>
-                <h3>PeerLift Youth Foundation</h3>
-                <p>Cofounder and Program Leader</p>
-            </article>
-        </section>
+      <!-- To post research updates later, add this block inside the research section:
+      <h3 class="sub-label">Updates</h3>
+      <ul class="rows">
+        <li class="row">
+          <p class="row-date">Jan 2027</p>
+          <div class="row-title"><h4>Short title of the update</h4></div>
+          <div class="row-body"><p>One or two sentences on what you did or learned.</p></div>
+        </li>
+      </ul>
+      -->
+    </section>
 
-        <section id="contact">
-            <h2>Contact</h2>
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="section wrap" id="experience" aria-labelledby="experience-label">
+      <h2 class="section-label" id="experience-label">Experience and leadership</h2>
 
-            <a href="mailto:jamison.liu@rice.edu">Email</a>
-            <a href="https://www.linkedin.com/in/jamisonliu">LinkedIn</a>
-            <a href="https://github.com/jamisonliu">GitHub</a>
-        </section>
+      <!-- Newest first. Copy one <li class="row"> to add a role. -->
+      <ul class="rows">
+        <li class="row">
+          <p class="row-date">Sept 2026 to now</p>
+          <div class="row-title">
+            <h4>Rice Robotics</h4>
+            <p class="muted">Electrical and Software Team Member, Rover Team</p>
+          </div>
+          <div class="row-body">
+            <p>Learning ROS 2 and the structure of the rover codebase. Reviewing workspace files, launch files and ADC related code with teammates.</p>
+          </div>
+        </li>
 
-    </main>
+        <li class="row">
+          <p class="row-date">Sept 2026 to now</p>
+          <div class="row-title">
+            <h4>Rice Eclipse Rocketry</h4>
+            <p class="muted">Avionics Team Member, Flight Computer Project</p>
+          </div>
+          <div class="row-body">
+            <p>Writing embedded C programs for the Raspberry Pi Pico 2 W, practicing GPIO control and console input and output, and learning how flight computer software interacts with hardware.</p>
+          </div>
+        </li>
 
-    <footer>
-        <p>&copy; 2026 Jamison Liu</p>
-    </footer>
+        <li class="row">
+          <p class="row-date">Oct 2024 to now</p>
+          <div class="row-title">
+            <h4><a href="https://www.peer-lift.org/home">PeerLift Youth Foundation</a></h4>
+            <p class="muted">Cofounder and Program Leader, Greater Vancouver</p>
+          </div>
+          <div class="row-body">
+            <p>A community organization offering free programs in math, English, chess, piano practice and beginner coding.</p>
+            <ul class="plain-list">
+              <li>Coordinate more than 40 volunteers across programs and events serving hundreds of families.</li>
+              <li>Established a Waterloo Math Contest club for more than 100 students and coached students who earned Certificates of Distinction.</li>
+              <li>Organized university information sessions and BCIT campus visits on postsecondary programs and careers.</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </section>
 
+    <!-- ================= EDUCATION ================= -->
+    <section class="section wrap" id="education" aria-labelledby="education-label">
+      <h2 class="section-label" id="education-label">Education</h2>
+
+      <ul class="rows">
+        <li class="row">
+          <p class="row-date">Aug 2026 to now</p>
+          <div class="row-title">
+            <h4>Rice University</h4>
+            <p class="muted">B.S. Electrical and Computer Engineering, in progress</p>
+          </div>
+          <div class="row-body">
+            <table class="courses">
+              <caption>Fall 2026 coursework</caption>
+              <tbody>
+                <tr><th scope="row">COMP 140</th><td>Computational Thinking</td></tr>
+                <tr><th scope="row">MATH 212</th><td>Multivariable Calculus</td></tr>
+                <tr><th scope="row">PHYS 101</th><td>Mechanics, with laboratory</td></tr>
+              </tbody>
+            </table>
+            <p class="muted">Also studying linear algebra independently.</p>
+          </div>
+        </li>
+      </ul>
+
+      <h3 class="sub-label">Languages and tools</h3>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>Python, C#, C, Java</dd></div>
+        <div><dt>Tools</dt><dd>Git and GitHub, VS Code, Jupyter, Unity, Arduino IDE</dd></div>
+        <div><dt>Hardware</dt><dd>Raspberry Pi, Pico 2 W, GPIO, circuit assembly, sensor integration, motor control</dd></div>
+        <div><dt>Learning</dt><dd>ROS 2, HTML, CSS and JavaScript</dd></div>
+      </dl>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section wrap" id="contact" aria-labelledby="contact-label">
+      <h2 class="section-label" id="contact-label">Contact</h2>
+
+      <div class="contact grid">
+        <div class="contact-main">
+          <p class="contact-note">Email is the best way to reach me, whether it's about an internship, research, or anything on this page.</p>
+          <a class="contact-email" href="mailto:jamison.liu@rice.edu">jamison.liu@rice.edu</a>
+        </div>
+
+        <ul class="contact-links">
+          <li><span class="muted">GitHub</span><a href="https://github.com/jamisonliu">github.com/jamisonliu</a></li>
+          <li><span class="muted">LinkedIn</span><a href="https://www.linkedin.com/in/jamisonliu">linkedin.com/in/jamisonliu</a></li>
+          <!-- After uploading resume.pdf to the repo root, uncomment:
+          <li><span class="muted">Resume</span><a href="resume.pdf">resume.pdf</a></li>
+          -->
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>© 2026 Jamison Liu</p>
+    <p>Set in Inter and Newsreader. Built with help from AI tools and hosted on GitHub Pages. <a href="https://github.com/jamisonliu/jamisonliu.github.io">Source</a></p>
+  </footer>
 </body>
 </html>
