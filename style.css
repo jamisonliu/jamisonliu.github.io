@@ -1,35 +1,24 @@
-/* =========================================================
-   Jamison Liu portfolio
+/* Jamison Liu portfolio
 
-   Desktop: two columns. The introduction stays fixed on the
-   left while the content scrolls on the right, so projects
-   are the first thing in view.
-   Mobile: one column, compact introduction, then projects.
+   Desktop: the intro stays on the left while the content scrolls
+   on the right, so the projects are visible right away.
+   Under 1024px wide it becomes a single column.
 
-   Type scale (Inter only):
-   13px meta · 15px small text · 16px body · 18px titles · 40px name
+   Colors and widths are set in :root below. */
 
-   1. Settings   2. Base   3. Layout   4. Introduction
-   5. Sections   6. Projects   7. Entries   8. Skills
-   9. Footer   10. Mobile   11. Motion
-   ========================================================= */
-
-/* ---------- 1. Settings ---------- */
 :root {
   --bg: #ffffff;
-  --ink: #1f2328;      /* charcoal: headings and body */
+  --ink: #1f2328;      /* charcoal text */
   --muted: #5c636e;    /* dates, roles, secondary text */
   --accent: #00205b;   /* Rice navy */
-  --line: #e5e7eb;     /* dividers and image borders */
-  --tint: #f4f6f9;     /* image placeholder background */
+  --line: #e5e7eb;     /* dividers, image border */
 
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
-  --side: 23rem;       /* width of the left column */
-  --content: 42rem;    /* max width of the right column */
+  --side: 21rem;       /* left column */
+  --content: 42rem;    /* right column */
 }
 
-/* ---------- 2. Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -41,7 +30,6 @@ body {
   font-family: var(--font);
   font-size: 1rem;
   line-height: 1.6;
-  font-feature-settings: "cv11"; /* Inter single storey a */
   -webkit-font-smoothing: antialiased;
 }
 
@@ -49,10 +37,15 @@ h1, h2, h3, p, ul, dl, dd { margin: 0; }
 ul { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-color: currentColor; }
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .skip-link {
   position: absolute; left: 1rem; top: -4rem; z-index: 10;
@@ -60,7 +53,7 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 }
 .skip-link:focus { top: 1rem; }
 
-/* ---------- 3. Layout ---------- */
+/* ---------- Layout ---------- */
 .layout {
   display: grid;
   grid-template-columns: var(--side) minmax(0, var(--content));
@@ -71,12 +64,11 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   padding: 0 2.5rem;
 }
 
-/* ---------- 4. Introduction ---------- */
+/* ---------- Intro ---------- */
 .intro {
   position: sticky;
   top: 0;
   height: 100vh;
-  max-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -84,200 +76,130 @@ a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   overflow-y: auto; /* short laptop screens */
 }
 
-@media (max-height: 760px) and (min-width: 1025px) {
-  .intro { padding-top: 3rem; padding-bottom: 2rem; }
-  .toc { margin-top: 2rem; }
-}
-
 .intro h1 {
-  font-size: 2.5rem;
+  font-size: 2.25rem;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   line-height: 1.1;
 }
 
-.intro-role {
-  margin-top: 0.75rem;
-  font-size: 1.125rem;
-  font-weight: 500;
-  line-height: 1.4;
-}
+.intro-bio { margin-top: 1rem; font-size: 1.0625rem; }
+.intro-status { margin-top: 1rem; color: var(--muted); font-size: 0.9375rem; }
 
-.intro-bio { margin-top: 1rem; color: var(--muted); max-width: 20rem; }
+.toc { margin-top: 2.5rem; font-size: 0.9375rem; }
+.toc li + li { margin-top: 0.2rem; }
+.toc a { color: var(--muted); text-decoration: none; }
+.toc a:hover { color: var(--ink); text-decoration: underline; }
 
-.intro-status {
-  margin-top: 1rem;
-  padding-left: 0.75rem;
-  border-left: 2px solid var(--accent);
-  font-size: 0.875rem;
-  color: var(--muted);
-  max-width: 20rem;
-}
+.links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 0.9375rem; }
 
-/* Section links */
-.toc { margin-top: 3rem; }
-.toc li + li { margin-top: 0.1rem; }
-.toc a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.3rem 0;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.toc a::before {
-  content: "";
-  width: 2rem;
-  height: 1px;
-  background: currentColor;
-  transition: width 0.15s ease;
-}
-.toc a:hover { color: var(--accent); text-decoration: none; }
-.toc a:hover::before { width: 3.5rem; }
-
-/* Contact links */
-.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.9375rem; font-weight: 500; }
-
-/* ---------- 5. Sections ---------- */
+/* ---------- Sections ---------- */
 .content { padding: 5rem 0 3rem; }
 
 section { scroll-margin-top: 2rem; }
-section + section { margin-top: 4.5rem; }
+section + section { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
 
 h2 {
-  font-size: 0.8125rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink);
-  padding-bottom: 0.75rem;
-  margin-bottom: 1.75rem;
-  border-bottom: 1px solid var(--line);
+  letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
 }
 
-h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
-h3 a { color: var(--ink); }
-h3 a:hover { color: var(--accent); }
+h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+h3 a { color: var(--ink); text-decoration-color: var(--line); }
+h3 a:hover { color: var(--accent); text-decoration-color: currentColor; }
 
-.meta, .entry-date, .entry-org {
-  font-size: 0.875rem;
-  color: var(--muted);
+.date, .role { font-size: 0.875rem; color: var(--muted); }
+.date { font-variant-numeric: tabular-nums; }
+
+.tech { margin-top: 0.9rem; font-size: 0.875rem; color: var(--muted); }
+.tech a { margin-left: 0.35rem; font-weight: 500; }
+
+.bullets { margin-top: 0.75rem; font-size: 0.9375rem; }
+.bullets li { position: relative; padding-left: 1rem; }
+.bullets li + li { margin-top: 0.35rem; }
+.bullets li::before {
+  content: "";
+  position: absolute; left: 0; top: 0.75em;
+  width: 0.45rem; height: 1px;
+  background: var(--muted);
 }
 
-.tech {
-  margin-top: 0.75rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--accent);
-}
-
-/* ---------- 6. Projects ---------- */
+/* ---------- Projects ---------- */
 .project + .project { margin-top: 3rem; }
 
-.project-image {
-  display: block;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  overflow: hidden;
-  background: var(--tint);
-}
+.project-image { display: block; border: 1px solid var(--line); background: #f4f6f9; }
 .project-image img { width: 100%; }
 
 .project-text { margin-top: 1.25rem; }
 .project-no-image .project-text { margin-top: 0; }
-.project-text .meta { margin-top: 0.15rem; }
-.project-text > p:not(.meta):not(.tech):not(.project-links) { margin-top: 0.75rem; font-size: 0.9375rem; }
+.project-text > p:not(.tech) { margin-top: 0.75rem; font-size: 0.9375rem; }
 
-.project-links { margin-top: 0.75rem; font-size: 0.9375rem; font-weight: 500; }
-.project-links a::after { content: " →"; }
+/* Title on the left, date on the right */
+.title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
 
-/* ---------- 7. Entries (experience, research, leadership, education) ---------- */
+/* ---------- Entries ---------- */
 .entry {
   display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
+  grid-template-columns: 8.5rem minmax(0, 1fr);
   column-gap: 1.5rem;
 }
-.entry + .entry { margin-top: 2.25rem; }
+.entry + .entry { margin-top: 2rem; }
+.entry > .date { padding-top: 0.15rem; }
+.entry .role { margin-top: 0.05rem; }
+.entry > div > p:not(.role):not(.courses-label) { margin-top: 0.7rem; font-size: 0.9375rem; }
 
-.entry-date { padding-top: 0.2rem; font-variant-numeric: tabular-nums; }
-.entry-org { margin-top: 0.1rem; }
-.entry-org a { font-weight: 500; }
-.entry > div > p:not(.entry-org):not(.tech) { margin-top: 0.75rem; font-size: 0.9375rem; }
+/* Research topic groups */
+.areas { margin-top: 1rem; font-size: 0.9375rem; }
+.areas li { padding: 0.65rem 0; border-top: 1px solid var(--line); }
+.areas li:last-child { border-bottom: 1px solid var(--line); }
+.areas strong { display: block; font-weight: 500; }
+.areas span { display: block; color: var(--muted); font-size: 0.875rem; }
 
-.bullets { margin-top: 0.75rem; font-size: 0.9375rem; }
-.bullets li { position: relative; padding-left: 1rem; }
-.bullets li + li { margin-top: 0.4rem; }
-.bullets li::before {
-  content: "";
-  position: absolute; left: 0; top: 0.7em;
-  width: 4px; height: 4px; border-radius: 50%;
-  background: var(--muted);
-}
-
-/* Two column topic list in Research */
-.columns {
-  margin-top: 1rem;
-  columns: 2;
-  column-gap: 1.5rem;
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-.columns li { break-inside: avoid; padding: 0.3rem 0; border-top: 1px solid var(--line); }
-
-.courses { margin-top: 1rem; border-collapse: collapse; font-size: 0.9375rem; }
-.courses caption { text-align: left; font-size: 0.875rem; font-weight: 600; padding-bottom: 0.35rem; }
+.courses-label { margin-top: 0.9rem; font-size: 0.875rem; font-weight: 500; }
+.courses { margin-top: 0.3rem; border-collapse: collapse; font-size: 0.9375rem; }
 .courses th {
-  text-align: left; font-weight: 500; color: var(--muted);
-  padding: 0.2rem 1.25rem 0.2rem 0; white-space: nowrap;
+  text-align: left; font-weight: 400; color: var(--muted);
+  padding: 0.15rem 1.25rem 0.15rem 0; white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.courses td { padding: 0.2rem 0; }
+.courses td { padding: 0.15rem 0; }
 
-/* ---------- 8. Skills ---------- */
+/* ---------- Skills ---------- */
+.skills { font-size: 0.9375rem; }
 .skills > div {
   display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
+  grid-template-columns: 8.5rem minmax(0, 1fr);
   column-gap: 1.5rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.9375rem;
+  padding: 0.6rem 0;
 }
-.skills > div:first-child { padding-top: 0; }
-.skills dt { font-weight: 600; }
+.skills > div + div { border-top: 1px solid var(--line); }
+.skills dt { color: var(--muted); }
 
-/* ---------- 9. Footer ---------- */
-.footer {
-  margin-top: 5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-  font-size: 0.8125rem;
-  color: var(--muted);
-}
+/* ---------- Footer ---------- */
+.footer { margin-top: 5rem; font-size: 0.8125rem; color: var(--muted); }
 
-/* ---------- 10. Tablet and mobile ---------- */
+/* ---------- Tablet and phone ---------- */
 @media (max-width: 1024px) {
   .layout { display: block; max-width: 44rem; padding: 0 1.5rem; }
-
-  .intro { position: static; height: auto; max-height: none; padding: 3rem 0 0; }
-  .intro-bio, .intro-status { max-width: none; }
-  .toc { display: none; } /* the page is one column, so it scrolls in order */
-  .links { margin-top: 1.5rem; }
-
+  .intro { position: static; height: auto; padding: 3rem 0 0; overflow: visible; }
+  .toc { display: none; } /* one column, so the page just scrolls in order */
+  .links { margin-top: 1.25rem; }
   .content { padding-top: 3rem; }
 }
 
-@media (max-width: 560px) {
-  .intro h1 { font-size: 2.125rem; }
-  .entry, .skills > div { grid-template-columns: 1fr; }
-  .entry-date { padding-top: 0; margin-bottom: 0.25rem; }
-  .columns { columns: 1; }
+@media (max-height: 760px) and (min-width: 1025px) {
+  .intro { padding-top: 3rem; padding-bottom: 2rem; }
+  .toc { margin-top: 1.75rem; }
 }
 
-/* ---------- 11. Motion ---------- */
+@media (max-width: 560px) {
+  .intro h1 { font-size: 2rem; }
+  .entry, .skills > div { grid-template-columns: 1fr; }
+  .entry > .date { padding-top: 0; margin-bottom: 0.2rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .toc a::before { transition: none; }
 }
