@@ -203,3 +203,97 @@ h3 a:hover { color: var(--accent); text-decoration-color: currentColor; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Navigation */
+
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: color 180ms ease;
+}
+
+.toc a::before {
+  content: "";
+  width: 0.8rem;
+  height: 1px;
+  background: var(--line);
+  transition: width 220ms ease, background-color 180ms ease;
+}
+
+.toc a:hover,
+.toc a[aria-current="location"] {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.toc a:hover::before,
+.toc a[aria-current="location"]::before {
+  width: 2rem;
+  background: var(--accent);
+}
+
+.toc a[aria-current="location"] {
+  font-weight: 600;
+}
+
+/* Link interactions */
+
+a {
+  transition: color 180ms ease,
+              text-decoration-color 180ms ease,
+              text-underline-offset 180ms ease;
+}
+
+a:hover {
+  text-underline-offset: 0.3em;
+}
+
+/* Resume */
+
+.links a[href$=".pdf"] {
+  font-weight: 600;
+}
+
+/* Project image interactions */
+
+.project-image {
+  overflow: hidden;
+  transition: border-color 250ms ease;
+}
+
+.project-image img {
+  transition: transform 350ms ease;
+}
+
+@media (hover: hover) {
+  .project-image:hover {
+    border-color: var(--accent);
+  }
+
+  .project-image:hover img {
+    transform: scale(1.025);
+  }
+}
+
+/* Text selection */
+
+::selection {
+  background: #dce6f5;
+  color: var(--accent);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  a,
+  .toc a::before,
+  .project-image,
+  .project-image img {
+    transition: none;
+  }
+
+  .project-image:hover img {
+    transform: none;
+  }
+}
