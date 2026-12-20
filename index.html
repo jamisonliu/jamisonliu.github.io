@@ -21,7 +21,7 @@
 
   <div class="layout">
 
-    <!-- LEFT: introduction (stays in place on desktop) -->
+    <!-- introduction -->
     <header class="intro">
       <div>
         <h1>Jamison Liu</h1>
@@ -51,21 +51,47 @@
       </ul>
     </header>
 
-    <!-- RIGHT: content -->
+    <!-- main content -->
     <main id="content" class="content">
 
       <section id="projects" aria-labelledby="projects-h">
         <h2 id="projects-h">Projects</h2>
 
-        <!-- Project with an image. Copy this <article> to add one. -->
+        <!-- path planning benchmark -->
         <article class="project">
-          <a class="project-image" href="https://github.com/jamisonliu/3D-Puzzle-Engine">
-            <img src="https://raw.githubusercontent.com/jamisonliu/3D-Puzzle-Engine/main/gameplay.png"
-                 alt="Gameplay screenshot of 3D Puzzle Engine" decoding="async">
+          <a class="project-image" href="https://github.com/jamisonliu/path-planning-benchmark">
+            <img src="https://raw.githubusercontent.com/jamisonliu/path-planning-benchmark/main/runtime_comparison.png"
+                 alt="Average search runtime by grid size for five path planning algorithms" decoding="async">
           </a>
           <div class="project-text">
             <div class="title-row">
-              <h3><a href="https://github.com/jamisonliu/3D-Puzzle-Engine">3D Puzzle Engine</a></h3>
+              <h3><a href="https://github.com/jamisonliu/path-planning-benchmark">Path Planning Benchmark</a></h3>
+              <p class="date">Dec 2026</p>
+            </div>
+            <p>
+              A Python simulation comparing BFS, Dijkstra, A*, Greedy Best First Search and
+              Weighted A* on grids with obstacles and varying movement costs.
+              The benchmark covers 180 randomly generated maps and 4,500 search executions.
+            </p>
+            <p>
+              I measured runtime, nodes expanded and path cost. Weighted A* took about 63% less
+              time and expanded 74% fewer nodes than Dijkstra on reachable 100 × 100 maps.
+              Across all reachable maps, its paths cost about 4% more than the optimum on average.
+            </p>
+            <p class="tech">Personal project. Built with Python, pandas and Matplotlib.
+              <a href="https://github.com/jamisonliu/path-planning-benchmark">Code on GitHub</a></p>
+          </div>
+        </article>
+
+        <!-- voxel puzzle engine -->
+        <article class="project">
+          <a class="project-image" href="https://github.com/jamisonliu/voxel-puzzle-engine">
+            <img src="https://raw.githubusercontent.com/jamisonliu/voxel-puzzle-engine/main/gameplay.png"
+                 alt="Gameplay screenshot of Voxel Puzzle Engine" decoding="async">
+          </a>
+          <div class="project-text">
+            <div class="title-row">
+              <h3><a href="https://github.com/jamisonliu/voxel-puzzle-engine">Voxel Puzzle Engine</a></h3>
               <p class="date">Sept 2025 to June 2026</p>
             </div>
             <p>
@@ -80,11 +106,11 @@
               at the edges of the grid. It runs in the Unity editor; there's no standalone build yet.
             </p>
             <p class="tech">Personal project. Built with C# and Unity 2022.3.
-              <a href="https://github.com/jamisonliu/3D-Puzzle-Engine">Code on GitHub</a></p>
+              <a href="https://github.com/jamisonliu/voxel-puzzle-engine">Code on GitHub</a></p>
           </div>
         </article>
 
-        <!-- Project without an image or repository -->
+        <!-- autonomous rover -->
         <article class="project project-no-image">
           <div class="project-text">
             <div class="title-row">
@@ -105,10 +131,10 @@
         </article>
       </section>
 
+      <!-- experience -->
       <section id="experience" aria-labelledby="experience-h">
         <h2 id="experience-h">Experience</h2>
 
-        <!-- Copy one <article class="entry"> to add a role. Newest first. -->
         <article class="entry">
           <p class="date">Sept 2026 to Present</p>
           <div>
@@ -134,6 +160,7 @@
         </article>
       </section>
 
+      <!-- research -->
       <section id="research" aria-labelledby="research-h">
         <h2 id="research-h">Research preparation</h2>
 
@@ -148,14 +175,24 @@
               and performance and energy tradeoffs. Topics so far:
             </p>
             <ul class="areas">
-              <li><strong>Computer architecture and memory systems</strong> <span>RISC and CISC instruction sets, the memory hierarchy, caches and main memory</span></li>
-              <li><strong>Processing in memory and specialized architectures</strong> <span>PIM, data processing units, TPUs</span></li>
-              <li><strong>Parallel computing, performance and energy efficiency</strong> <span>Amdahl's law, communication overhead, the cost of moving data</span></li>
+              <li>
+                <strong>Computer architecture and memory systems</strong>
+                <span>RISC and CISC instruction sets, the memory hierarchy, caches and main memory</span>
+              </li>
+              <li>
+                <strong>Processing in memory and specialized architectures</strong>
+                <span>PIM, data processing units, TPUs</span>
+              </li>
+              <li>
+                <strong>Parallel computing, performance and energy efficiency</strong>
+                <span>Amdahl's law, communication overhead, the cost of moving data</span>
+              </li>
             </ul>
           </div>
         </article>
       </section>
 
+      <!-- leadership -->
       <section id="leadership" aria-labelledby="leadership-h">
         <h2 id="leadership-h">Leadership</h2>
 
@@ -178,6 +215,7 @@
         </article>
       </section>
 
+      <!-- education -->
       <section id="education" aria-labelledby="education-h">
         <h2 id="education-h">Education</h2>
 
@@ -189,87 +227,113 @@
             <p class="courses-label">Fall 2026 courses</p>
             <table class="courses">
               <tbody>
-                <tr><th scope="row">COMP 140</th><td>Computational Thinking</td></tr>
-                <tr><th scope="row">MATH 212</th><td>Multivariable Calculus</td></tr>
-                <tr><th scope="row">PHYS 101</th><td>Mechanics, with lab</td></tr>
+                <tr>
+                  <th scope="row">COMP 140</th>
+                  <td>Computational Thinking</td>
+                </tr>
+                <tr>
+                  <th scope="row">MATH 212</th>
+                  <td>Multivariable Calculus</td>
+                </tr>
+                <tr>
+                  <th scope="row">PHYS 101</th>
+                  <td>Mechanics, with lab</td>
+                </tr>
               </tbody>
             </table>
           </div>
         </article>
       </section>
 
+      <!-- technical skills -->
       <section id="skills" aria-labelledby="skills-h">
         <h2 id="skills-h">Technical skills</h2>
 
         <dl class="skills">
-          <div><dt>Languages</dt><dd>Python, C#, C, Java</dd></div>
-          <div><dt>Tools</dt><dd>Git, GitHub, VS Code, Jupyter Notebook, Unity, Arduino IDE</dd></div>
-          <div><dt>Hardware</dt><dd>Raspberry Pi, Raspberry Pi Pico 2 W, GPIO, circuit assembly, sensor integration, motor control</dd></div>
-          <div><dt>Learning</dt><dd>ROS 2, HTML, CSS, JavaScript</dd></div>
+          <div>
+            <dt>Languages</dt>
+            <dd>Python, C#, C, Java</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>Git, GitHub, VS Code, Jupyter Notebook, Unity, Arduino IDE, pandas, Matplotlib</dd>
+          </div>
+          <div>
+            <dt>Hardware</dt>
+            <dd>Raspberry Pi, Raspberry Pi Pico 2 W, GPIO, circuit assembly, sensor integration, motor control</dd>
+          </div>
+          <div>
+            <dt>Learning</dt>
+            <dd>ROS 2, HTML, CSS, JavaScript</dd>
+          </div>
         </dl>
       </section>
 
       <footer class="footer">
-        <p>Jamison Liu, 2026. <a href="https://github.com/jamisonliu/jamisonliu.github.io">Source</a></p>
+        <p>
+          Jamison Liu, 2026.
+          <a href="https://github.com/jamisonliu/jamisonliu.github.io">Source</a>
+        </p>
       </footer>
     </main>
   </div>
+
   <script>
-  const navLinks = [...document.querySelectorAll('.toc a')];
+    const navLinks = [...document.querySelectorAll('.toc a')];
 
-  const sections = navLinks
-    .map(link => document.querySelector(link.hash))
-    .filter(Boolean);
+    const sections = navLinks
+      .map(link => document.querySelector(link.hash))
+      .filter(Boolean);
 
-  function updateNavigation() {
-    const position = window.innerHeight * 0.3;
-    let current = sections[0];
+    function updateNavigation() {
+      const position = window.innerHeight * 0.3;
+      let current = sections[0];
 
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top <= position) {
-        current = section;
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= position) {
+          current = section;
+        }
       }
+
+      if (
+        window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 5
+      ) {
+        current = sections[sections.length - 1];
+      }
+
+      navLinks.forEach(link => {
+        if (link.hash === '#' + current.id) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
     }
 
-    if (
-      window.scrollY > 0 &&
-      window.scrollY + window.innerHeight >=
-      document.documentElement.scrollHeight - 5
-    ) {
-      current = sections[sections.length - 1];
+    let scheduled = false;
+
+    function scheduleUpdate() {
+      if (scheduled) return;
+
+      scheduled = true;
+
+      requestAnimationFrame(() => {
+        updateNavigation();
+        scheduled = false;
+      });
     }
 
-    navLinks.forEach(link => {
-      if (link.hash === '#' + current.id) {
-        link.setAttribute('aria-current', 'location');
-      } else {
-        link.removeAttribute('aria-current');
-      }
+    window.addEventListener('scroll', scheduleUpdate, {
+      passive: true
     });
-  }
 
-  let scheduled = false;
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('load', scheduleUpdate);
+    window.addEventListener('hashchange', scheduleUpdate);
 
-  function scheduleUpdate() {
-    if (scheduled) return;
-
-    scheduled = true;
-
-    requestAnimationFrame(() => {
-      updateNavigation();
-      scheduled = false;
-    });
-  }
-
-  window.addEventListener('scroll', scheduleUpdate, {
-    passive: true
-  });
-
-  window.addEventListener('resize', scheduleUpdate);
-  window.addEventListener('load', scheduleUpdate);
-  window.addEventListener('hashchange', scheduleUpdate);
-
-  updateNavigation();
-</script>
+    updateNavigation();
+  </script>
 </body>
 </html>
